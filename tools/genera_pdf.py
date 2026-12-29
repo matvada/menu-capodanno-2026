@@ -1,6 +1,8 @@
-"""Rigenera il PDF A4. Richiede reportlab e Pillow. Eseguire dalla radice del progetto."""
+"""Impagina il menu illustrato blu e oro in A4. Richiede Pillow e ReportLab."""
 from pathlib import Path
 from io import BytesIO
+import argparse
+import math
 from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -9,64 +11,101 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
-import math
 
 ROOT = Path(__file__).resolve().parents[1]
-for name, path in [('Fraunces','fraunces.ttf'),('Playfair','playfair-italic.ttf'),('Jost','jost.ttf')]:
-    pdfmetrics.registerFont(TTFont(name, str(ROOT/'fonts'/path)))
-c = canvas.Canvas(str(ROOT/'menu-di-capodanno.pdf'), pagesize=A4)
-c.setTitle('Capodarremail 2027')
-W,H = A4
-navy='#102039'; gold='#9b692a'; paper='#fff9ed'
-def col(s): return HexColor(s)
-def center(s,y,font,size,color=navy):
-    c.setFillColor(col(color)); c.setFont(font,size); c.drawCentredString(W/2,y*mm,s)
-def star(x,y,r):
-    p=c.beginPath()
-    for i in range(8):
-        a=math.pi/2+i*math.pi/4; rad=r if i%2==0 else r*.24
-        xx=(x+math.cos(a)*rad)*mm; yy=(y+math.sin(a)*rad)*mm
-        if not i:p.moveTo(xx,yy)
-        else:p.lineTo(xx,yy)
-    p.close(); c.setFillColor(col(gold)); c.drawPath(p,fill=1,stroke=0)
-def heading(s,y):
-    center(s,y,'Fraunces',15,gold)
-    half=pdfmetrics.stringWidth(s,'Fraunces',15)/2
-    c.setStrokeColor(col(gold));c.setLineWidth(.65)
-    for sign in (-1,1):
-        c.line(W/2+sign*(half+4*mm),y*mm+4,W/2+sign*(half+13*mm),y*mm+4)
-c.setFillColor(col(paper));c.rect(0,0,W,H,fill=1,stroke=0)
-c.setStrokeColor(col(gold));c.setLineWidth(.8);c.roundRect(5*mm,5*mm,W-10*mm,H-10*mm,4*mm,fill=0,stroke=1)
-hero=Image.open(ROOT/'assets/cielo.webp').convert('RGB')
-hero=hero.crop((0,0,hero.width,round(hero.width*58/194)))
-buf=BytesIO();hero.save(buf,format='JPEG',quality=94);buf.seek(0)
-c.drawImage(ImageReader(buf),8*mm,231*mm,194*mm,58*mm)
-clock=Image.open(ROOT/'assets/orologio.webp').convert('RGBA')
-c.drawImage(ImageReader(clock),16*mm,239*mm,40*mm,40*mm,mask='auto')
-c.drawImage(ImageReader(clock),154*mm,239*mm,40*mm,40*mm,mask='auto')
-for x in (36,174):
-    y=239+40*(1-.522)
-    c.setStrokeColor(col('#795020'));c.setLineCap(1)
-    c.setLineWidth(1.7);c.line(x*mm,y*mm,x*mm,(y+6)*mm)
-    c.setLineWidth(1.1);c.line(x*mm,y*mm,x*mm,(y+9)*mm)
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path, default=ROOT / "menu-di-capodanno.pdf")
+args = parser.parse_args()
+for name, filename in [
+    ("Fraunces", "fraunces.ttf"),
+    ("Playfair", "playfair-regular.ttf"),
+    ("PlayfairItalic", "playfair-italic.ttf"),
+]:
+    pdfmetrics.registerFont(TTFont(name, str(ROOT / "fonts" / filename)))
 
-center('Capodarremail',260,'Fraunces',27,'#ffdfa5')
-center('2027',244,'Playfair',18,'#ffdfa5')
-def dish(name,asset,y,left):
-    im=Image.open(ROOT/'assets'/f'{asset}.webp').convert('RGBA')
-    scale=min(34*mm/im.width,15*mm/im.height)
-    w,h=im.width*scale,im.height*scale
-    x=(32 if left else 178)*mm
-    c.drawImage(ImageReader(im),x-w/2,y*mm-h/2,w,h,mask='auto')
-    center(name,y-1.6,'Playfair',16)
-heading('Antipasti',220)
-for j,(name,asset) in enumerate([('Tartine al salmone','tartine'),('Insalata russa','russa'),('Giardiniera','giardiniera'),('Salumi e formaggi','salumi')]):
-    dish(name,asset,205-j*17,j%2==0)
-heading('Primo',139);dish('Lasagnette al salmone','lasagnette',126,True)
-heading('Secondo',112)
-dish('Dentice al forno con patate','dentice',99,False)
-dish('Seppioline in umido con piselli','seppioline',82,True)
-heading('A mezzanotte',68);dish('Cotechino e lenticchie','cotechino',54,False)
-for x in (100,105,110):star(x,29,1.9 if x==105 else .9)
-center('Buon 2027',16,'Playfair',15,gold)
-c.showPage();c.save()
+c = canvas.Canvas(str(args.output), pagesize=A4, pageCompression=1)
+c.setTitle("Capodarremail 2027")
+c.setSubject("Menù illustrato di Capodanno")
+W, H = A4
+GOLD = "#edc783"
+LIGHT = "#fff0ce"
+MUTED = "#e1bb79"
+
+def yy(top):
+    return H - top * mm
+
+def center(text, top_baseline, font, size, color=LIGHT):
+    c.setFillColor(HexColor(color))
+    c.setFont(font, size)
+    c.drawCentredString(W / 2, yy(top_baseline), text)
+
+def star(x, top, radius, color=GOLD):
+    p = c.beginPath()
+    for i in range(8):
+        a = math.pi / 2 + i * math.pi / 4
+        r = radius if i % 2 == 0 else radius * .24
+        px = (x + math.cos(a) * r) * mm
+        py = yy(top) + math.sin(a) * r * mm
+        if i == 0:
+            p.moveTo(px, py)
+        else:
+            p.lineTo(px, py)
+    p.close()
+    c.setFillColor(HexColor(color))
+    c.drawPath(p, fill=1, stroke=0)
+
+def heading(text, top):
+    # Il filetto resta separato dal titolo anche nelle intestazioni più lunghe.
+    label = text.upper()
+    size = 15.5
+    center(label, top, "Fraunces", size, GOLD)
+    half = pdfmetrics.stringWidth(label, "Fraunces", size) / (2 * mm)
+    y = yy(top) + 2.0 * mm
+    c.setStrokeColor(HexColor(MUTED))
+    c.setLineWidth(.55)
+    for sign in (-1, 1):
+        a, b = 105 + sign * (half + 3.5), 105 + sign * (half + 11)
+        c.line(a * mm, y, b * mm, y)
+        star(b, top - 2, .75, MUTED)
+
+def artwork(asset, x, top, max_width=55, max_height=34):
+    im = Image.open(ROOT / "assets" / (asset + ".webp")).convert("RGBA")
+    box = im.getchannel("A").getbbox()
+    if box:
+        im = im.crop(box)
+    # Un campionamento adatto alla stampa A4 limita anche il peso del PDF.
+    im.thumbnail((480, 480), Image.Resampling.LANCZOS)
+    scale = min(max_width / im.width, max_height / im.height)
+    w, h = im.width * scale, im.height * scale
+    c.drawImage(ImageReader(im), (x - w / 2) * mm, yy(top + h / 2),
+                w * mm, h * mm, mask="auto")
+
+def dish(name, asset, top, side, baseline, subtitle=None, height=34):
+    x = 28.5 if side == "left" else 181.5
+    artwork(asset, x, top, 54, height)
+    if subtitle:
+        center(name, baseline, "Playfair", 16.2)
+        center(subtitle, baseline + 5.2, "PlayfairItalic", 13.8, GOLD)
+    else:
+        center(name, baseline, "Playfair", 16.2)
+
+# Cornice dipinta a tutta pagina, con il centro libero per la tipografia.
+c.drawImage(str(ROOT / "assets" / "cornice-stampa.jpg"), 0, 0, W, H)
+center("Capodarremail", 32, "Fraunces", 29, GOLD)
+center("2027", 44, "PlayfairItalic", 23, LIGHT)
+heading("Antipasti", 57)
+dish("Tartine al salmone", "tartine", 71, "left", 73)
+dish("Insalata russa", "russa", 89, "right", 91)
+dish("Giardiniera", "giardiniera", 107, "left", 109)
+dish("Salumi e formaggi", "salumi", 125, "right", 127)
+heading("Primo", 142)
+dish("Lasagnette al salmone", "lasagnette", 155, "left", 157, height=36)
+heading("Secondo", 171)
+dish("Dentice al forno", "dentice", 185, "right", 184, "con patate", height=33)
+dish("Seppioline in umido", "seppioline", 207, "left", 205, "con piselli", height=34)
+heading("Dolci", 222)
+dish("Panettone", "panettone", 233, "right", 235, height=34)
+heading("A mezzanotte", 248)
+dish("Cotechino e lenticchie", "cotechino", 259, "left", 261, height=28)
+c.showPage()
+c.save()
