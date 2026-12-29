@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#6f3a1f"/><stop offset=".18" stop-color="#d89a44"/><stop offset=".34" stop-color="#ffe2a0"/><stop offset=".48" stop-color="#c77d33"/><stop offset=".64" stop-color="#f8cb78"/><stop offset=".84" stop-color="#b77535"/><stop offset="1" stop-color="#ffdc8c"/>
+ </linearGradient>
+ <linearGradient id="back" x2="1" y2="1"><stop stop-color="#6f2d35"/><stop offset=".5" stop-color="#c07559"/><stop offset="1" stop-color="#75382a"/></linearGradient>
+</defs>
+<path d="M37 249C83 229 108 213 121 190c13-23 3-37-15-52-22-19-33-36-17-55 14-17 42-24 76-25 43-1 75 4 100-10 17-10 25-26 28-43 9 23 7 42-9 58-26 26-67 24-112 25-28 1-51 5-59 15-8 9 4 20 20 34 29 24 33 49 12 77-23 30-58 42-98 59z" fill="url(#gold)" stroke="#d7a259" stroke-width="1.1"/>
+<path d="M89 83c-12 17-9 32 17 55 18 15 28 29 15 52 24-17 31-37 12-55-19-17-31-27-20-41z" fill="url(#back)" opacity=".91"/>
+<path d="M48 251c53-24 85-47 99-74m-47-87c20-17 52-20 84-20 43 0 77 1 98-18" fill="none" stroke="#ffe5ab" stroke-width="1.6" opacity=".8"/>
+</svg>

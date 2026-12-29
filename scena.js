@@ -93,18 +93,89 @@
   }
   const sky = fireworks(document.getElementById('sky'), true);
   const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.hero-stage');
+  const layers = [...stage.querySelectorAll('.hero-layer')];
   let heroVisible = true;
+  let pointerX = 0, pointerY = 0, smoothX = 0, smoothY = 0, motionFrame = 0;
+  const confetti = stage.querySelector('.hero-confetti');
+  // Ogni frammento è un elemento indipendente, con un ritmo ripetibile.
+  let seed = 41;
+  function random() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < 38; i++) {
+    const piece = document.createElement('i');
+    const side = i % 2 ? 1 : -1;
+    const x = side < 0 ? 2 + random() * 28 : 70 + random() * 28;
+    const colors = ['#e4ad55', '#f8d78e', '#b95e54', '#75a69c'];
+    piece.style.cssText = '--x:' + x + '%;--y:' + (4 + random() * 90) +
+      '%;--size:' + (3 + random() * 7) + 'px;--angle:' + (random() * 180) +
+      'deg;--color:' + colors[i % colors.length] + ';--duration:' +
+      (3 + random() * 4) + 's;--delay:-' + (random() * 5) + 's';
+    confetti.append(piece);
+  }
+  function clearMotion() {
+    for (const layer of layers) {
+      layer.style.removeProperty('--layer-x');
+      layer.style.removeProperty('--layer-y');
+    }
+    for (const key of ['--sky-x','--sky-y','--title-y','--title-opacity']) stage.style.removeProperty(key);
+  }
+  function renderMotion() {
+    motionFrame = 0;
+    if (reduced.matches || !heroVisible) {
+      clearMotion(); return;
+    }
+    const rect = hero.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - stage.offsetHeight)));
+    smoothX += (pointerX - smoothX) * .12;
+    smoothY += (pointerY - smoothY) * .12;
+    stage.style.setProperty('--sky-x', (-smoothX * 5) + 'px');
+    stage.style.setProperty('--sky-y', (progress * 24 - smoothY * 5) + 'px');
+    stage.style.setProperty('--title-y', (-progress * 65) + 'px');
+    stage.style.setProperty('--title-opacity', String(1 - progress * .75));
+    const depths = [-1.4, 1.8, -2.1, 2.1, 1.3];
+    layers.forEach((layer, i) => {
+      const depth = depths[i] || 1;
+      layer.style.setProperty('--layer-x', (smoothX * 10 * depth) + 'px');
+      layer.style.setProperty('--layer-y', (smoothY * 8 * depth + progress * 28 * depth) + 'px');
+    });
+    if (Math.abs(pointerX - smoothX) + Math.abs(pointerY - smoothY) > .003) scheduleMotion();
+  }
+  function scheduleMotion() {
+    if (!motionFrame && !reduced.matches && heroVisible) motionFrame = requestAnimationFrame(renderMotion);
+  }
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = stage.getBoundingClientRect();
+    pointerX = (event.clientX - rect.left) / rect.width * 2 - 1;
+    pointerY = (event.clientY - rect.top) / rect.height * 2 - 1;
+    scheduleMotion();
+  }, {passive:true});
+  stage.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; scheduleMotion(); });
+  stage.addEventListener('pointerdown', event => {
+    if (reduced.matches || event.target.closest('button, a')) return;
+    const rect = stage.getBoundingClientRect();
+    sky.burst(event.clientX - rect.left, event.clientY - rect.top);
+  });
+  window.addEventListener('scroll', scheduleMotion, {passive:true});
+  window.addEventListener('resize', scheduleMotion, {passive:true});
   function syncSky() {
-    if (heroVisible && !document.hidden && !reduced.matches) sky.start(); else sky.stop();
+    if (heroVisible && !document.hidden && !reduced.matches && !document.getElementById('festa').open) sky.start();
+    else sky.stop();
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncSky(); })
-      .observe(hero);
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting; syncSky();
+      if (heroVisible) scheduleMotion();
+    }).observe(hero);
   }
   document.addEventListener('visibilitychange', syncSky);
   reduced.addEventListener('change', () => {
     syncSky();
     if (reduced.matches) {
+      clearMotion();
       if (observer) observer.disconnect();
       scenes.forEach(scene => scene.classList.remove('viva'));
       document.documentElement.classList.remove('pronta');
@@ -112,18 +183,22 @@
       document.documentElement.classList.add('pronta');
       if (!observer && 'IntersectionObserver' in window) location.reload();
       else if (observer) scenes.forEach(scene => observer.observe(scene));
+      scheduleMotion();
     }
   });
-  syncSky();
+  syncSky(); scheduleMotion();
 
   const dialog = document.getElementById('festa');
   const finale = fireworks(document.getElementById('fuochi'));
-  const trigger = document.querySelector('.celebrate');
-  trigger.addEventListener('click', () => {
-    if (typeof dialog.showModal !== 'function') return;
-    dialog.showModal(); document.body.style.overflow = 'hidden';
-    sky.stop(); finale.start();
-    if (!reduced.matches) finale.burst(window.innerWidth / 2, window.innerHeight * .3);
+  let trigger = null;
+  document.querySelectorAll('.celebrate, .clock-layer').forEach(button => {
+    button.addEventListener('click', () => {
+      if (typeof dialog.showModal !== 'function') return;
+      trigger = button;
+      dialog.showModal(); document.body.style.overflow = 'hidden';
+      sky.stop(); finale.start();
+      if (!reduced.matches) finale.burst(window.innerWidth / 2, window.innerHeight * .3);
+    });
   });
   document.querySelector('.close').addEventListener('click', () => dialog.close());
   document.querySelector('.again').addEventListener('click', () => {
@@ -133,6 +208,6 @@
     }
   });
   dialog.addEventListener('close', () => {
-    finale.stop(); document.body.style.overflow = ''; syncSky(); trigger.focus();
+    finale.stop(); document.body.style.overflow = ''; syncSky(); if (trigger) trigger.focus();
   });
 })();

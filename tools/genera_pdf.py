@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 for name, path in [('Fraunces','fraunces.ttf'),('Playfair','playfair-italic.ttf'),('Jost','jost.ttf')]:
     pdfmetrics.registerFont(TTFont(name, str(ROOT/'fonts'/path)))
 c = canvas.Canvas(str(ROOT/'menu-di-capodanno.pdf'), pagesize=A4)
-c.setTitle('Menù di Capodanno 2026')
+c.setTitle('Capodarremail 2027')
 W,H = A4
 navy='#102039'; gold='#9b692a'; paper='#fff9ed'
 def col(s): return HexColor(s)
@@ -37,25 +37,36 @@ def heading(s,y):
         c.line(W/2+sign*(half+4*mm),y*mm+4,W/2+sign*(half+13*mm),y*mm+4)
 c.setFillColor(col(paper));c.rect(0,0,W,H,fill=1,stroke=0)
 c.setStrokeColor(col(gold));c.setLineWidth(.8);c.roundRect(5*mm,5*mm,W-10*mm,H-10*mm,4*mm,fill=0,stroke=1)
-hero=Image.open(ROOT/'assets/notte.webp').convert('RGB')
-# Il cielo stellato è il fondale della testata.
+hero=Image.open(ROOT/'assets/cielo.webp').convert('RGB')
 hero=hero.crop((0,0,hero.width,round(hero.width*58/194)))
 buf=BytesIO();hero.save(buf,format='JPEG',quality=94);buf.seek(0)
 c.drawImage(ImageReader(buf),8*mm,231*mm,194*mm,58*mm)
-center('Capodanno',257,'Fraunces',34,'#ffdfa5')
+clock=Image.open(ROOT/'assets/orologio.webp').convert('RGBA')
+c.drawImage(ImageReader(clock),16*mm,239*mm,40*mm,40*mm,mask='auto')
+c.drawImage(ImageReader(clock),154*mm,239*mm,40*mm,40*mm,mask='auto')
+for x in (36,174):
+    y=239+40*(1-.522)
+    c.setStrokeColor(col('#795020'));c.setLineCap(1)
+    c.setLineWidth(1.7);c.line(x*mm,y*mm,x*mm,(y+6)*mm)
+    c.setLineWidth(1.1);c.line(x*mm,y*mm,x*mm,(y+9)*mm)
+
+center('Capodarremail',260,'Fraunces',27,'#ffdfa5')
+center('2027',244,'Playfair',18,'#ffdfa5')
 def dish(name,asset,y,left):
     im=Image.open(ROOT/'assets'/f'{asset}.webp').convert('RGBA')
-    scale=min(34*mm/im.width,18*mm/im.height)
+    scale=min(34*mm/im.width,15*mm/im.height)
     w,h=im.width*scale,im.height*scale
     x=(32 if left else 178)*mm
     c.drawImage(ImageReader(im),x-w/2,y*mm-h/2,w,h,mask='auto')
     center(name,y-1.6,'Playfair',16)
 heading('Antipasti',220)
 for j,(name,asset) in enumerate([('Tartine al salmone','tartine'),('Insalata russa','russa'),('Giardiniera','giardiniera'),('Salumi e formaggi','salumi')]):
-    dish(name,asset,206-j*19,j%2==0)
-heading('Primo',133);dish('Lasagnette al salmone','lasagnette',120,True)
-heading('Secondo',104);dish('Dentice al forno con patate','dentice',91,False)
-heading('A mezzanotte',75);dish('Cotechino e lenticchie','cotechino',61,True)
+    dish(name,asset,205-j*17,j%2==0)
+heading('Primo',139);dish('Lasagnette al salmone','lasagnette',126,True)
+heading('Secondo',112)
+dish('Dentice al forno con patate','dentice',99,False)
+dish('Seppioline in umido con piselli','seppioline',82,True)
+heading('A mezzanotte',68);dish('Cotechino e lenticchie','cotechino',54,False)
 for x in (100,105,110):star(x,29,1.9 if x==105 else .9)
 center('Buon 2027',16,'Playfair',15,gold)
 c.showPage();c.save()

@@ -1,4 +1,4 @@
-# Capodanno
+# Capodarremail 2027
 
 Menù illustrato per la cena del 31 dicembre 2026. Il sito include illustrazioni originali, animazioni, fuochi di mezzanotte e un PDF A4 stampabile.
 
@@ -17,3 +17,11 @@ Per creare la repository `matvada/menu-capodanno-2026` con GitHub CLI, autentica
 I testi sono in `index.html`, lo stile in `stile.css` e le animazioni in `scena.js`. Le illustrazioni sono in `assets/`. I font locali e le relative licenze sono in `fonts/`.
 
 Per rigenerare il PDF aggiornare anche i testi in `tools/genera_pdf.py`, installare Pillow e ReportLab e avviare `python3 tools/genera_pdf.py`.
+
+## Copertina interattiva
+
+Il cielo, i fuochi, i nastri e l’orologio sono livelli separati in `assets/`.
+Le lancette sono SVG animati. Il puntatore e lo scorrimento controllano la
+parallasse. Toccando il cielo si accendono i fuochi e selezionando l’orologio
+si apre la festa di mezzanotte. Le animazioni rispettano le preferenze di
+movimento ridotto del dispositivo.

@@ -11,17 +11,64 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff0c4;outline-offset:5p
 .skip{position:fixed;top:-100px;left:1rem;z-index:20;background:var(--night);padding:.8rem}
 .skip:focus{top:1rem}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
-.hero{position:relative;isolation:isolate;height:100svh;min-height:480px;overflow:hidden;background:#0b1729}
-.hero-art,.hero-art img,.hero-shade,#sky{position:absolute;inset:0;width:100%;height:100%}
-.hero-art{z-index:-3}
-.hero-art img{object-fit:cover;object-position:center}
-.hero-shade{z-index:-2;background:linear-gradient(180deg,rgba(5,12,27,.08),transparent 65%)}
-#sky{z-index:-1;pointer-events:none}
-.hero-copy{position:absolute;top:31%;left:3%;right:3%;text-align:center}
-h1{font:700 clamp(4rem,12.5vw,13rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.065em;color:#ffe1a3;text-shadow:0 3px 25px #0b1429,0 1px 3px #523513}
-.scroll-link{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:2}
+/* Copertina composta da cielo, fuochi, nastri, orologio e testo indipendenti. */
+.hero{position:relative;height:130svh;min-height:624px;overflow:clip;background:#0b1729}
+.hero-stage{position:sticky;top:0;height:100svh;min-height:480px;overflow:hidden;isolation:isolate;background:#0b1729}
+.hero-sky{position:absolute;inset:-5%;z-index:0;background:#0b1729 url("assets/cielo.webp") center center/cover no-repeat;transform:translate3d(var(--sky-x,0px),var(--sky-y,0px),0) scale(1.02)}
+.hero-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,#070f2270 100%)}
+.hero-layer{position:absolute;transform:translate3d(var(--layer-x,0px),var(--layer-y,0px),0);pointer-events:none}
+.hero-layer img{display:block;width:100%;height:auto}
+.firework{z-index:2;width:min(34vw,52svh,540px)}
+.firework-left{left:1%;top:23%}
+.firework-right{right:1%;top:19%;width:min(31vw,48svh,500px)}
+.firework img{filter:drop-shadow(0 0 8px #f4bc5740)}
+.ribbon-left,.ribbon-right{z-index:2;width:min(22vw,34svh,360px)}
+.ribbon-left{left:-2%;bottom:3%}
+.ribbon-right{right:-2%;bottom:5%}
+.ribbon-right img{scale:-1 1}
+.clock-layer{z-index:3;left:50%;top:67%;width:min(40svh,34vw,490px);padding:0;border:0;background:none;pointer-events:auto;transform:translate3d(calc(-50% + var(--layer-x,0px)),calc(-50% + var(--layer-y,0px)),0)}
+.clock-art{display:block;position:relative;filter:drop-shadow(0 13px 20px #050b18aa);transition:filter .25s}
+.clock-layer:hover .clock-art,.clock-layer:focus-visible .clock-art{filter:drop-shadow(0 0 18px #e8ad5a90)}
+.hands{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hour-hand,.minute-hand{transform-origin:49.92% 52.17%;transform-box:view-box}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.hero-confetti{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.hero-confetti i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:calc(var(--size)*.58);background:var(--color);border-radius:1px;opacity:.8;transform:rotate(var(--angle));box-shadow:0 0 6px #f7bd4620}
+.hero-copy{position:absolute;z-index:5;top:10%;left:3%;right:3%;text-align:center;pointer-events:none;transform:translate3d(0,var(--title-y,0px),0);opacity:var(--title-opacity,1)}
+h1{font:700 clamp(2.35rem,min(9.2vw,15svh),8.8rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.065em;color:#ffe1a3;text-shadow:0 3px 25px #0b1429,0 1px 3px #523513}
+h1 span{display:block;font:italic 400 .52em/1.2 Playfair,Georgia,serif;letter-spacing:.035em;margin-top:.18em}
+.scroll-link{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:7}
 .scroll-link b{width:2.7rem;height:2.7rem;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--cream);background:#101a2b9c;font-size:1.3rem;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){
+ .pronta .firework img{animation:fuoco-apri 1.7s cubic-bezier(.15,.7,.25,1) both,fuoco-luce 5s 1.7s ease-in-out infinite}
+ .pronta .firework-right img{animation-delay:.45s,.45s}
+ .pronta .ribbon-left img,.pronta .ribbon-right img{animation:nastro-entra 1.5s cubic-bezier(.16,.8,.28,1) .25s both,nastro-oscilla 5s 1.8s ease-in-out infinite}
+ .pronta .ribbon-right img{animation-delay:.45s,2s}
+ .pronta .clock-art{animation:orologio-entra 1.4s cubic-bezier(.16,.8,.28,1) .15s both}
+ .pronta .hour-hand{animation:ore 7s cubic-bezier(.4,0,.2,1) both}
+ .pronta .minute-hand{animation:minuti 7s cubic-bezier(.4,0,.2,1) both}
+ .pronta .hero-confetti i{animation:confetto var(--duration) var(--delay) ease-in-out infinite}
+}
+@keyframes fuoco-apri{from{opacity:0;transform:scale(.2) rotate(-12deg)}65%{opacity:1;transform:scale(1.06) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes fuoco-luce{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.65;transform:scale(.95)}}
+@keyframes nastro-entra{from{opacity:0;transform:translateY(45%) rotate(-22deg)}to{opacity:1;transform:none}}
+@keyframes nastro-oscilla{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes orologio-entra{from{opacity:0;transform:translateY(20%) scale(.8) rotate(-12deg)}70%{opacity:1;transform:translateY(-2%) scale(1.02) rotate(2deg)}to{transform:none}}
+@keyframes ore{from{transform:rotate(-30deg)}to{transform:rotate(0)}}
+@keyframes minuti{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
+@keyframes confetto{0%,100%{translate:0 0;rotate:0deg;opacity:.6}50%{translate:12px 24px;rotate:130deg;opacity:1}}
+@media(max-width:700px){
+ .hero{min-height:546px}
+ .hero-stage{min-height:420px}
+ .hero-copy{top:23%;left:2%;right:2%}
+ h1{font-size:clamp(2.35rem,10vw,5.5rem)}
+ .clock-layer{top:66%;width:min(62vw,40svh,340px)}
+ .firework-left{top:2%;left:-9%;width:48vw}
+ .firework-right{top:5%;right:-8%;width:45vw}
+ .ribbon-left,.ribbon-right{width:28vw;bottom:4%}
+ .ribbon-left{left:-5%}.ribbon-right{right:-5%}
+}
 main{position:relative;overflow:hidden}
 .chapter{position:relative}
 .chapter-heading{position:relative;display:grid;place-content:center;justify-items:center;min-height:clamp(170px,35svh,390px);background:radial-gradient(ellipse at center,#39465b,#15223b 72%);overflow:hidden;border-block:1px solid var(--line)}
@@ -102,9 +149,6 @@ dialog::backdrop{background:#081124}
 @keyframes lievita{0%{transform:scale(.62,.42) translateY(20%)}58%{transform:scale(1.06,1.05) translateY(-2%)}80%{transform:scale(.98)}100%{transform:none}}
 @keyframes scintilla{0%{opacity:0;scale:.5;translate:0 18px}55%{opacity:1;scale:1.12}100%{opacity:1;scale:1;translate:0 0}}
 @media(max-width:700px){
- .hero{min-height:420px}
- .hero-copy{top:35%;left:2%;right:2%}
- h1{font-size:clamp(3.7rem,15vw,7rem)}
  .scene,.scene.reverse{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:1.3rem;min-height:90svh;padding:12svh 7vw;text-align:center}
  .scene.reverse .art,.scene.reverse .dish-copy{grid-column:auto;grid-row:auto;text-align:center}
  .art{width:min(90%,460px)}
@@ -113,8 +157,12 @@ dialog::backdrop{background:#081124}
  .orn-0{top:5%}.orn-1{top:3%;right:-2%}.orn-2{bottom:4%}.orn-3{bottom:5%}
  .chapter-heading{min-height:27svh}
 }
-@media(max-width:480px) and (orientation:portrait){.hero-art img{object-position:center}}
+
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
  .again{display:none}
+ .hero{height:100svh;min-height:420px}
+ .hero-stage{position:relative}
+ .hero-layer,.hero-sky,.hero-copy{transform:none}
+ .clock-layer{transform:translate(-50%,-50%)}
 }

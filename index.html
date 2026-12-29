@@ -5,28 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1429">
   <meta name="description" content="Il menù illustrato di Capodanno, dall’antipasto al cotechino di mezzanotte.">
-  <meta property="og:title" content="Capodanno">
+  <meta property="og:title" content="Capodarremail 2027">
   <meta property="og:description" content="Un menù illustrato di Capodanno.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://matvada.github.io/menu-capodanno-2026/">
-  <meta property="og:image" content="https://matvada.github.io/menu-capodanno-2026/assets/notte.webp">
+  <meta property="og:image" content="https://matvada.github.io/menu-capodanno-2026/assets/cielo.webp">
   <link rel="icon" type="image/svg+xml" href="assets/stella.svg">
   <link rel="preload" href="fonts/fraunces.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/notte.webp" as="image">
+  <link rel="preload" href="assets/cielo.webp" as="image">
   <link rel="stylesheet" href="stile.css">
-  <title>Capodanno</title>
+  <title>Capodarremail 2027</title>
 </head>
 <body>
   <a class="skip" href="#menu">Vai al menù</a>
   <header class="hero" id="inizio">
-    <picture class="hero-art">
-      <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/copertina-mobile.webp">
-      <img src="assets/notte.webp" alt="" fetchpriority="high">
-    </picture>
-    <div class="hero-shade"></div>
-    <canvas id="sky" aria-hidden="true"></canvas>
-    <div class="hero-copy"><h1>Capodanno</h1></div>
-    <a class="scroll-link" href="#menu" aria-label="Scorri per scoprire il menù"><b aria-hidden="true">↓</b></a>
+    <div class="hero-stage">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <div class="hero-layer firework firework-left" aria-hidden="true"><img src="assets/fuoco.webp" alt=""></div>
+      <div class="hero-layer firework firework-right" aria-hidden="true"><img src="assets/fuoco.webp" alt=""></div>
+      <div class="hero-layer ribbon-left" aria-hidden="true"><img src="assets/nastro.svg" alt=""></div>
+      <div class="hero-layer ribbon-right" aria-hidden="true"><img src="assets/nastro.svg" alt=""></div>
+      <div class="hero-confetti" aria-hidden="true"></div>
+      <button class="hero-layer clock-layer" type="button" aria-label="Scocca la mezzanotte e guarda i fuochi" title="Scocca la mezzanotte">
+        <span class="clock-art">
+          <img src="assets/orologio.webp" alt="" fetchpriority="high">
+          <svg class="hands" viewBox="0 0 1262 1246" aria-hidden="true">
+            <g class="hour-hand"><path d="M630 650 L620 621 620 516 608 486 630 442 652 486 640 516 640 621Z" fill="#795020" stroke="#e9b65f" stroke-width="4"/><path d="M630 628V468" stroke="#ffe5a0" stroke-width="3"/></g>
+            <g class="minute-hand"><path d="M630 650 L622 616 625 461 614 425 630 361 646 425 635 461 638 616Z" fill="#815323" stroke="#e9b65f" stroke-width="3"/><path d="M630 620V390" stroke="#ffe5a0" stroke-width="2.5"/></g>
+            <circle cx="630" cy="650" r="13" fill="#d99d45" stroke="#ffe0a0" stroke-width="4"/>
+          </svg>
+        </span>
+      </button>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="hero-copy"><h1>Capodarremail <span>2027</span></h1></div>
+      <a class="scroll-link" href="#menu" aria-label="Scorri per scoprire il menù"><b aria-hidden="true">↓</b></a>
+    </div>
   </header>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="spark" viewBox="0 0 100 100"><path d="M50 2 55 38 78 22 62 45 98 50 62 55 78 78 55 62 50 98 45 62 22 78 38 55 2 50 38 45 22 22 45 38Z" fill="currentColor"/><circle cx="50" cy="50" r="7" fill="#fff1c8"/></symbol>
@@ -38,40 +51,45 @@
       <div class="chapter-heading"><span class="chapter-number">01</span><div class="ribbon"><span aria-hidden="true">✦</span><h2 id="tit-antipasti">Antipasti</h2><span aria-hidden="true">✦</span></div></div>
       <article class="scene " data-reveal data-motion="slitta"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/tartine.webp" alt="Tartine con salmone su un piatto blu e oro" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">01 / 07</span><h3>Tartine al salmone</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">01 / 08</span><h3>Tartine al salmone</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
       <article class="scene reverse" data-reveal data-motion="rimbalza"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/russa.webp" alt="Insalata russa sorridente su un piatto decorato" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">02 / 07</span><h3>Insalata russa</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">02 / 08</span><h3>Insalata russa</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
       <article class="scene " data-reveal data-motion="gira"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/giardiniera.webp" alt="Verdure in agrodolce con piccoli volti sorridenti" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">03 / 07</span><h3>Giardiniera</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">03 / 08</span><h3>Giardiniera</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
       <article class="scene reverse" data-reveal data-motion="equilibrio"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/salumi.webp" alt="Salumi e formaggi sorridenti su un piatto da portata" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">04 / 07</span><h3>Salumi e formaggi</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">04 / 08</span><h3>Salumi e formaggi</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
     </section>
     <section class="chapter" id="primo" aria-labelledby="tit-primo">
       <div class="chapter-heading"><span class="chapter-number">02</span><div class="ribbon"><span aria-hidden="true">✦</span><h2 id="tit-primo">Primo</h2><span aria-hidden="true">✦</span></div></div>
       <article class="scene " data-reveal data-motion="vola"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/lasagnette.webp" alt="Lasagnette al salmone con un volto sorridente" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">05 / 07</span><h3>Lasagnette al salmone</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">05 / 08</span><h3>Lasagnette al salmone</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
     </section>
     <section class="chapter" id="secondo" aria-labelledby="tit-secondo">
       <div class="chapter-heading"><span class="chapter-number">03</span><div class="ribbon"><span aria-hidden="true">✦</span><h2 id="tit-secondo">Secondo</h2><span aria-hidden="true">✦</span></div></div>
       <article class="scene reverse" data-reveal data-motion="scivola"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/dentice.webp" alt="Dentice sorridente con papillon e patate al forno" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">06 / 07</span><h3>Dentice al forno con patate</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">06 / 08</span><h3>Dentice al forno con patate</h3><span class="flourish" aria-hidden="true">✦</span></div>
+      </article>
+      <article class="scene" data-reveal data-motion="rimbalza">
+        <div class="ornamenti" aria-hidden="true"><svg class="orn orn-0"><use href="#spark"/></svg><svg class="orn orn-1"><use href="#curl"/></svg><svg class="orn orn-2"><use href="#confetti"/></svg><svg class="orn orn-3"><use href="#spark"/></svg></div>
+        <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/seppioline.webp" alt="Seppioline in umido con piselli, illustrate su un piatto decorato" loading="lazy" decoding="async"></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">07 / 08</span><h3>Seppioline in umido con piselli</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
     </section>
     <section class="chapter" id="mezzanotte" aria-labelledby="tit-mezzanotte">
       <div class="chapter-heading"><span class="chapter-number">04</span><div class="ribbon"><span aria-hidden="true">✦</span><h2 id="tit-mezzanotte">A mezzanotte</h2><span aria-hidden="true">✦</span></div></div>
       <article class="scene " data-reveal data-motion="lievita"><div class="ornamenti" aria-hidden="true"><svg class="orn orn-0" aria-hidden="true"><use href="#spark"/></svg><svg class="orn orn-1" aria-hidden="true"><use href="#curl"/></svg><svg class="orn orn-2" aria-hidden="true"><use href="#confetti"/></svg><svg class="orn orn-3" aria-hidden="true"><use href="#spark"/></svg></div>
         <div class="art"><div class="halo" aria-hidden="true"></div><img src="assets/cotechino.webp" alt="Cotechino sorridente su un letto di lenticchie" loading="lazy" decoding="async"></div>
-        <div class="dish-copy"><span class="dish-index" aria-hidden="true">07 / 07</span><h3>Cotechino e lenticchie</h3><span class="flourish" aria-hidden="true">✦</span></div>
+        <div class="dish-copy"><span class="dish-index" aria-hidden="true">08 / 08</span><h3>Cotechino e lenticchie</h3><span class="flourish" aria-hidden="true">✦</span></div>
       </article>
     </section>
   </main>
