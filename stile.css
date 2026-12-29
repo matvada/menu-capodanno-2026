@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff0c4;outline-offset:5p
 .hero-confetti i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:calc(var(--size)*.58);background:var(--color);border-radius:1px;opacity:.8;transform:rotate(var(--angle));box-shadow:0 0 6px #f7bd4620}
 .hero-copy{position:absolute;z-index:5;top:10%;left:3%;right:3%;text-align:center;pointer-events:none;transform:translate3d(0,var(--title-y,0px),0);opacity:var(--title-opacity,1)}
 h1{font:700 clamp(2.35rem,min(9.2vw,15svh),8.8rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.065em;color:#ffe1a3;text-shadow:0 3px 25px #0b1429,0 1px 3px #523513}
-h1 span{display:block;font:italic 400 .52em/1.2 Playfair,Georgia,serif;letter-spacing:.035em;margin-top:.18em}
+h1 span{display:block;font:italic 400 .90em/1.05 Playfair,Georgia,serif;letter-spacing:.035em;margin-top:.18em}
 .scroll-link{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:7}
 .scroll-link b{width:2.7rem;height:2.7rem;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--cream);background:#101a2b9c;font-size:1.3rem;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
