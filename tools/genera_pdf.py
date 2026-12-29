@@ -60,42 +60,44 @@ def art(asset, side, top, width=60, height=26):
 
 def dish(text, asset, baseline, side, subtitle=None, height=22):
     # L'illustrazione è centrata sul gruppo di righe della propria portata.
-    optical_center = baseline + 0.6 if subtitle else baseline - 2
+    lines = [subtitle] if isinstance(subtitle, str) else (subtitle or [])
+    optical_center = baseline + (len(lines) * 2.3 - 1.7) if lines else baseline - 2
     art(asset, side, optical_center, width=57, height=height)
     center(text, baseline, "Playfair", 14.5)
-    if subtitle:
-        center(subtitle, baseline + 4.6, "PlayfairItalic", 11.5, GOLD)
+    for index, line in enumerate(lines):
+        center(line, baseline + 4.6 * (index + 1), "PlayfairItalic", 11.5, GOLD)
 
 # Le coordinate sono espresse in millimetri dal bordo superiore.
 # Le intestazioni e le portate hanno spaziature costanti per tutta la pagina.
 center("Capodarremail", 35, "Fraunces", 24, GOLD, 58)
 center("2027", 47, "PlayfairItalic", 32)
 heading("Antipasti", 56)
-dish("Tartine miste", "tartine-miste", 66, "left", "salmone, uova di lompo, gamberetti", 19.5)
-dish("Insalata russa", "russa", 78, "right", height=19.5)
-dish("Giardiniera", "giardiniera", 88, "left", height=19.5)
-dish("Salumi e formaggi", "salumi", 98, "right", height=19.5)
-dish("Ostriche", "ostriche", 108, "left", height=19.5)
-dish("Baccalà mantecato", "baccala", 119, "right", "su letto di polenta croccante", 21)
+dish("Tartine miste", "tartine-miste", 65, "left",
+     ["salmone, uova di lompo, gamberetti", "alici e burrata"], 21)
+dish("Insalata russa", "russa", 81, "right", height=19.5)
+dish("Giardiniera", "giardiniera", 91, "left", height=19.5)
+dish("Salumi e formaggi", "salumi", 101, "right", height=19.5)
+dish("Ostriche", "ostriche", 111, "left", height=19.5)
+dish("Baccalà mantecato", "baccala", 122, "right", "su letto di polenta croccante", 21)
 
-heading("Primo", 131)
-dish("Lasagnette al salmone", "lasagnette", 142, "left", height=25)
+heading("Primo", 133)
+dish("Lasagnette al salmone", "lasagnette", 144, "left", height=25)
 
-heading("Secondo", 154)
-dish("Ricciola al forno", "ricciola", 165, "right", "con patate e patata dolce", 25)
-dish("Seppioline in umido", "seppioline", 180, "left", "con piselli", 24)
+heading("Secondo", 156)
+dish("Ricciola al forno", "ricciola", 167, "right", "con patate e patata dolce", 25)
+dish("Seppioline in umido", "seppioline", 182, "left", "con piselli", 24)
 
-heading("Dolci", 196)
-dish("Panettone", "panettone", 207, "right", height=21)
-dish("Frutta secca e assaggini vari", "frutta-assaggi", 218, "left", height=23)
+heading("Dolci", 198)
+dish("Panettone", "panettone", 209, "right", height=21)
+dish("Frutta secca e assaggini vari", "frutta-assaggi", 220, "left", height=23)
 
-heading("Cantina", 228)
-art("cantina", "right", 237, width=38, height=24)
-center("Selezione di vini", 239, "Playfair", 14.5)
-center("a tutto pasto", 243.6, "PlayfairItalic", 11.5, GOLD)
+heading("Cantina", 230)
+art("cantina", "right", 239, width=38, height=24)
+center("Selezione di vini", 241, "Playfair", 14.5)
+center("a tutto pasto", 245.6, "PlayfairItalic", 11.5, GOLD)
 
-heading("A mezzanotte", 252)
-art("cotechino", "left", 257, width=52, height=21)
-center("Cotechino e lenticchie", 260, "Playfair", 14.5, width=49)
+heading("A mezzanotte", 253)
+art("cotechino", "left", 258, width=52, height=21)
+center("Cotechino e lenticchie", 261, "Playfair", 14.5, width=49)
 c.showPage()
 c.save()
