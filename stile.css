@@ -18,9 +18,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff0c4;outline-offset:5p
 .hero-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,#070f2270 100%)}
 .hero-layer{position:absolute;transform:translate3d(var(--layer-x,0px),var(--layer-y,0px),0);pointer-events:none}
 .hero-layer img{display:block;width:100%;height:auto}
-.firework{z-index:2;width:min(34vw,52svh,540px)}
-.firework-left{left:1%;top:23%}
-.firework-right{right:1%;top:19%;width:min(31vw,48svh,500px)}
+.firework{z-index:2;width:min(18vw,32svh,350px)}
+.firework-left{left:1%;top:27%}
+.firework-right{right:1%;top:27%;width:min(18vw,32svh,350px)}
 .firework img{filter:drop-shadow(0 0 8px #f4bc5740)}
 .ribbon-left,.ribbon-right{z-index:2;width:min(22vw,34svh,360px)}
 .ribbon-left{left:-2%;bottom:3%}
@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff0c4;outline-offset:5p
 .hero-confetti i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:calc(var(--size)*.58);background:var(--color);border-radius:1px;opacity:.8;transform:rotate(var(--angle));box-shadow:0 0 6px #f7bd4620}
 .hero-copy{position:absolute;z-index:5;top:8%;left:3%;right:3%;text-align:center;pointer-events:none;transform:translate3d(0,var(--title-y,0px),0);opacity:var(--title-opacity,1)}
 h1{font:700 clamp(2.35rem,min(9.2vw,15svh),8.8rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.065em;color:#ffe1a3;text-shadow:0 3px 25px #0b1429,0 1px 3px #523513}
-h1 span{display:block;font:700 min(2.6em,36svh)/.92 Fraunces,Georgia,serif;letter-spacing:-.055em;margin-top:.08em;color:#edc783}
+h1 span{display:block;font:italic 400 min(2.8em,36svh)/.92 Playfair,Georgia,serif;letter-spacing:.035em;margin-top:.08em;color:#edc783}
 .scroll-link{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:7}
 .scroll-link b{width:2.7rem;height:2.7rem;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--cream);background:#101a2b9c;font-size:1.3rem;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -64,8 +64,8 @@ h1 span{display:block;font:700 min(2.6em,36svh)/.92 Fraunces,Georgia,serif;lette
  .hero-copy{top:18%;left:2%;right:2%}
  h1{font-size:clamp(2.35rem,10vw,5.5rem)}
  .clock-layer{top:66%;width:min(62vw,40svh,340px)}
- .firework-left{top:2%;left:-9%;width:48vw}
- .firework-right{top:5%;right:-8%;width:45vw}
+ .firework-left{top:2%;left:-5%;width:26vw}
+ .firework-right{top:2%;right:-5%;width:26vw}
  .ribbon-left,.ribbon-right{width:28vw;bottom:4%}
  .ribbon-left{left:-5%}.ribbon-right{right:-5%}
 }

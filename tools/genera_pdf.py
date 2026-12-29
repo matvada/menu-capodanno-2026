@@ -69,16 +69,16 @@ def dish(text, asset, baseline, side, subtitle=None, height=22):
 
 # Le coordinate sono espresse in millimetri dal bordo superiore.
 # Le intestazioni e le portate hanno spaziature costanti per tutta la pagina.
-center("Capodarremail", 32, "Fraunces", 24, GOLD, 58)
-center("2027", 56, "Fraunces", 84, GOLD, 80)
-heading("Antipasti", 66)
-dish("Tartine miste", "tartine-miste", 75, "left",
+center("Capodarremail", 32, "Fraunces", 24, GOLD, 54)
+center("2027", 58, "PlayfairItalic", 88, GOLD, 80)
+heading("Antipasti", 69)
+dish("Tartine miste", "tartine-miste", 77, "left",
      ["salmone, uova di lompo, gamberetti", "alici e burrata"], 18)
-dish("Insalata russa", "russa", 92, "right", height=18)
-dish("Giardiniera", "giardiniera", 101, "left", height=18)
-dish("Salumi e formaggi", "salumi", 110, "right", height=18)
-dish("Ostriche", "ostriche", 119, "left", height=18)
-dish("Baccalà mantecato", "baccala", 129, "right", "su letto di polenta croccante", 19)
+dish("Insalata russa", "russa", 94, "right", height=18)
+dish("Giardiniera", "giardiniera", 102, "left", height=18)
+dish("Salumi e formaggi", "salumi", 111, "right", height=18)
+dish("Ostriche", "ostriche", 120, "left", height=18)
+dish("Baccalà mantecato", "baccala", 130, "right", "su letto di polenta croccante", 19)
 
 heading("Primo", 143)
 dish("Lasagnette al salmone", "lasagnette", 153, "left", height=24)
