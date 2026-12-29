@@ -164,3 +164,6 @@ dialog::backdrop{background:#081124}
  .hero-layer,.hero-sky,.hero-copy{transform:none}
  .clock-layer{transform:translate(-50%,-50%)}
 }
+
+.dish-subtitle{font:italic 400 clamp(1.4rem,3vw,3rem)/1.2 Playfair,Georgia,serif;color:var(--gold);margin:.35rem 0}
+.dish-detail{font:400 clamp(1rem,1.8vw,1.5rem)/1.3 Jost,Arial,sans-serif;color:var(--cream);margin:.5rem 0}
