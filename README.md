@@ -1,6 +1,6 @@
-# Menù di Capodanno 2026
+# Capodanno
 
-Menù illustrato per la cena del 31 dicembre 2026 a Lonate Pozzolo. Il sito include illustrazioni originali, animazioni, fuochi di mezzanotte e un PDF A4 stampabile.
+Menù illustrato per la cena del 31 dicembre 2026. Il sito include illustrazioni originali, animazioni, fuochi di mezzanotte e un PDF A4 stampabile.
 
 ## Anteprima locale
 

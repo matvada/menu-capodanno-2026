@@ -4,16 +4,24 @@
   const scenes = [...document.querySelectorAll('[data-reveal]')];
   let observer;
   if ('IntersectionObserver' in window && !reduced.matches) {
+    // Come nel menù di Natale, l'entrata si inverte dal punto raggiunto
+    // quando si torna verso l'alto.
     observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        const scene = entry.target;
+        const wasVisible = scene.classList.contains('viva');
+        if (entry.isIntersecting === wasVisible) return;
+        scene.classList.toggle('viva', entry.isIntersecting);
+        const image = scene.querySelector('.art img');
+        image.getAnimations().forEach(animation => {
+          if (!(animation instanceof CSSAnimation)) return;
+          animation.playbackRate = entry.isIntersecting ? 1 : -1;
+          animation.play();
+        });
       });
-    }, { threshold: 0.12 });
+    }, {rootMargin:'1000000px 0px -30% 0px', threshold:0});
+    document.documentElement.classList.add('pronta');
     scenes.forEach(scene => observer.observe(scene));
-    document.documentElement.classList.add('js');
   }
 
   // A small, resolution-aware particle renderer. Each instance owns its animation loop.
@@ -96,7 +104,15 @@
   document.addEventListener('visibilitychange', syncSky);
   reduced.addEventListener('change', () => {
     syncSky();
-    if (reduced.matches) scenes.forEach(scene => scene.classList.add('visible'));
+    if (reduced.matches) {
+      if (observer) observer.disconnect();
+      scenes.forEach(scene => scene.classList.remove('viva'));
+      document.documentElement.classList.remove('pronta');
+    } else {
+      document.documentElement.classList.add('pronta');
+      if (!observer && 'IntersectionObserver' in window) location.reload();
+      else if (observer) scenes.forEach(scene => observer.observe(scene));
+    }
   });
   syncSky();
 
